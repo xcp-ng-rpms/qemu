@@ -15,7 +15,7 @@ Summary: qemu-dm device model
 Name: qemu
 Epoch: 2
 Version: 4.2.1
-Release: %{?xsrel}.1%{?dist}
+Release: %{?xsrel}.2%{?dist}
 License: GPL
 Requires: xcp-clipboardd
 Requires: xengt-userspace
@@ -209,7 +209,7 @@ extra_configure_argument+=('--enable-jemalloc')
     --disable-bochs --disable-cloop --disable-dmg --disable-vvfat --disable-qed \
     --disable-parallels --disable-sheepdog --disable-capstone --disable-fdt \
     --without-default-devices \
-    --enable-seccomp "${extra_configure_argument[@]}"
+    --enable-seccomp --enable-pie "${extra_configure_argument[@]}"
 
 %if %{with_asan}
 # Check that address sanitizers is enabled, because QEMU's ./configure will not fail
@@ -243,6 +243,9 @@ cp -r scripts/qmp %{buildroot}%{_datarootdir}/qemu
 %{?_cov_results_package}
 
 %changelog
+* Mon Dec 07 2026 Julian Vetter <julian.vetter@vates.tech> - 4.2.1-5.2.18.2
+- Explicitly build with --enable-pie to guarantee PIE binaries (ASLR)
+
 * Wed May 20 2026 Thierry Escande <thierry.escande@vates.tech> - 4.2.1-5.2.18.1
 - Sync with 4.2.1-5.2.18
 - *** Upstream changelog ***
